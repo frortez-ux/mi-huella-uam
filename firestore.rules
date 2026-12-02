@@ -1,0 +1,119 @@
+rules_version = '2';
+
+// ============================================================================
+// Mi Huella UAM — Reglas de Seguridad de Cloud Firestore
+// Universidad Americana (UAM) · Iniciativa UAM Verde (Nicaragua)
+// ============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helpers de autenticación y roles institucionales
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasRole(roles) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().rol in roles;
+    }
+
+    function isModeratorOrAdmin() {
+      return hasRole(['moderador', 'admin']);
+    }
+
+    function isCafeteriaOrAdmin() {
+      return hasRole(['cafeteria', 'admin']);
+    }
+
+    function isAdmin() {
+      return hasRole(['admin']);
+    }
+
+    // 1. Perfiles de usuarios UAM
+    // { uid, nombre, correo, carne, carrera, rol, puntosTotales, puntosSemanaActual, puntosDonacionSemestre, bloqueadoTuper, fechaRegistro }
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.puntosTotales >= 0
+        && request.resource.data.puntosSemanaActual <= 100
+        && request.resource.data.puntosDonacionSemestre <= 60;
+      // En modo prototipo/presentación se permite al propio usuario o staff actualizar progreso y selector rápido de rol
+      allow update: if (isOwner(userId) || isModeratorOrAdmin() || isCafeteriaOrAdmin())
+        && request.resource.data.puntosSemanaActual <= 100
+        && request.resource.data.puntosDonacionSemestre <= 60
+        && request.resource.data.puntosTotales <= 1800;
+      allow delete: if isAdmin();
+    }
+
+    // 2. Bitácora de las 14 acciones sostenibles
+    // { id, uid, nombreUsuario, actionId, nombreAccion, categoria, puntos, evidenciaUrl, estado, fecha, semanaISO }
+    match /actions_log/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.categoria in ['cotidiana', 'avanzada']
+        && request.resource.data.puntos >= -6
+        && request.resource.data.puntos <= 35
+        && request.resource.data.estado in ['pendiente', 'aprobado'];
+      allow update: if isModeratorOrAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // 3. Préstamos de tópers retornables en Cafetería UAM (Modelo SDDR - 48h)
+    // { id, uid, nombreUsuario, codigoTuper, fechaPrestamo, fechaLimite48h, estado, puntosAcreditados }
+    match /tupper_loans/{loanId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && (request.resource.data.uid == request.auth.uid || isCafeteriaOrAdmin())
+        && request.resource.data.estado == 'activo'
+        && request.resource.data.puntosAcreditados <= 6;
+      allow update: if isSignedIn()
+        && (resource.data.uid == request.auth.uid || isCafeteriaOrAdmin());
+      allow delete: if isAdmin();
+    }
+
+    // 4. Tablero comunitario de regalos y reutilización
+    // { id, uidPublicador, nombrePublicador, titulo, categoria, estadoArticulo, descripcion, imagenUrl, estado, uidReclamante, fecha }
+    match /community_items/{itemId} {
+      allow read: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.uidPublicador == request.auth.uid
+        && request.resource.data.estado == 'disponible';
+      allow update: if isSignedIn();
+      allow delete: if isAdmin() || (isSignedIn() && resource.data.uidPublicador == request.auth.uid);
+    }
+
+    // 5. Proyectos de crowdfunding ambiental universitario
+    // { id, titulo, facultadAval, descripcion, imagenUrl, metaCordobas, recaudadoCordobas, donantesCount, estado }
+    match /crowdfunding_projects/{projectId} {
+      allow read: if true;
+      allow create: if isSignedIn();
+      allow update: if isSignedIn()
+        && request.resource.data.recaudadoCordobas >= resource.data.recaudadoCordobas;
+      allow delete: if isAdmin();
+    }
+
+    // 6. Donaciones verificables con regla de equidad (máx 60 pts/semestre)
+    // { id, projectId, uid, nombreUsuario, montoCordobas, nivel, puntosOtorgados, comprobanteUrl, fecha }
+    match /donations/{donationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.montoCordobas >= 50
+        && request.resource.data.puntosOtorgados >= 0
+        && request.resource.data.puntosOtorgados <= 45;
+      allow update: if isModeratorOrAdmin();
+      allow delete: if isAdmin();
+    }
+  }
+}

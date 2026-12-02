@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Huella UAM — Plataforma de Sostenibilidad Universitaria | UAM Nicaragua</title>
+  <meta name="description" content="Plataforma digital para reducir la huella ecológica en la Universidad Americana (UAM) mediante incentivos positivos, economía circular y crowdfunding ambiental." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'eco-emerald': '#059669',
+            'eco-bright': '#10B981',
+            'eco-soft': '#ECFDF5',
+            'uam-petrol': '#0F766E',
+            'uam-petrol-dark': '#115E59',
+            'uam-petrol-soft': '#F0FDFA',
+            'uam-navy': '#0D3B66'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(15, 118, 110, 0.06), 0 2px 6px -1px rgba(5, 150, 105, 0.04)',
+            'card': '0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 20px -4px rgba(15, 118, 110, 0.07)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- html5-qrcode CDN (Escáner QR real con cámara) -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- Chart.js CDN (Gráfica de Viabilidad Financiera SDDR) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Estilos personalizados y reglas @media print -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen">
+
+  <!-- =======================================================================
+       1. PANTALLA DE INICIO DE SESIÓN / REGISTRO (Con image_4f948b.jpg)
+       ======================================================================= -->
+  <section id="auth-screen" class="hidden min-h-screen relative flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-hidden">
+    <!-- Hero Background Bosque/Sendero Verde con Overlay exacto -->
+    <img
+      src="./assets/image_4f948b.jpg"
+      alt="Sendero ecológico UAM Verde"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-950/85 to-teal-900/75 backdrop-blur-[1.5px]"></div>
+
+    <div class="relative z-10 w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Columna Informativa Institucional -->
+      <div class="lg:col-span-7 text-white space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 backdrop-blur-md text-xs font-bold tracking-wide">
+          <i data-lucide="leaf" class="w-4 h-4 text-emerald-300"></i>
+          <span>Iniciativa UAM Verde · Universidad Verde de Nicaragua</span>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-xl shadow-emerald-950/50 border border-white/25">
+            <i data-lucide="sprout" class="w-8 h-8 text-white"></i>
+          </div>
+          <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">Mi Huella <span class="text-emerald-300">UAM</span></h1>
+            <p class="text-sm sm:text-base text-emerald-100/90 font-medium">Universidad Americana · Managua, Nicaragua</p>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed max-w-xl">
+          Transforma tus hábitos ambientales cotidianos en <strong>horas laborales universitarias acreditadas</strong> (<span class="text-emerald-300 font-bold">100 pts = 1 hora</span>), participa en el sistema de tópers retornables en cafetería, reutiliza materiales y financia proyectos verdes del campus.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-xl">
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <p class="text-lg font-extrabold text-emerald-300 tabular-nums">14 Acciones</p>
+            <p class="text-xs text-emerald-50/85 mt-0.5">Verificables con tope de 100 pts/semana</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <p class="text-lg font-extrabold text-emerald-300 tabular-nums">Modelo SDDR</p>
+            <p class="text-xs text-emerald-50/85 mt-0.5">Tópers QR en cafetería UAM (48h)</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+            <p class="text-lg font-extrabold text-emerald-300 tabular-nums">ISO 14001</p>
+            <p class="text-xs text-emerald-50/85 mt-0.5">Alineado a ODS 4, 11, 12 y 13</p>
+          </div>
+        </div>
+
+        <p class="hidden sm:block text-xs text-emerald-200/75 pt-2">
+          Proyecto Educación Ambiental · Facultad de Ingeniería UAM — Fernando Rodolfo Ortez González &amp; José Javier Espinoza Mejía
+        </p>
+      </div>
+
+      <!-- Tarjeta de Autenticación (Login / Registro + Demo Rápida) -->
+      <div class="lg:col-span-5 bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/40 p-6 sm:p-8">
+        <div id="auth-mode-badge" class="mb-4 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-emerald-800 flex items-center justify-between gap-2">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-eco-emerald"></i>
+            <span id="auth-backend-status">Verificando conexión...</span>
+          </span>
+        </div>
+
+        <!-- Tabs Login / Registro -->
+        <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 mb-5">
+          <button type="button" data-auth-tab="login" id="tab-auth-login" class="py-2 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm transition-all">
+            Iniciar Sesión
+          </button>
+          <button type="button" data-auth-tab="register" id="tab-auth-register" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all">
+            Crear Cuenta UAM
+          </button>
+        </div>
+
+        <!-- Formulario Login -->
+        <form id="form-login" class="space-y-3.5">
+          <div>
+            <label for="login-email" class="block text-xs font-bold text-slate-700 mb-1">Correo institucional UAM</label>
+            <input id="login-email" type="email" required value="fernando.ortez@uamv.edu.ni" placeholder="usuario@uamv.edu.ni" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30 focus:border-eco-emerald" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1">Contraseña</label>
+            <input id="login-password" type="password" required value="uamverde2026" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30 focus:border-eco-emerald" />
+          </div>
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-eco-emerald to-uam-petrol hover:opacity-95 text-white text-sm font-extrabold shadow-lg shadow-emerald-900/15 flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Ingresar a Mi Huella UAM</span>
+          </button>
+        </form>
+
+        <!-- Formulario Registro -->
+        <form id="form-register" class="hidden space-y-3">
+          <div>
+            <label for="reg-name" class="block text-xs font-bold text-slate-700 mb-1">Nombre completo</label>
+            <input id="reg-name" type="text" required placeholder="Ej. Fernando Rodolfo Ortez González" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30 focus:border-eco-emerald" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="reg-carne" class="block text-xs font-bold text-slate-700 mb-1">Carné UAM (CIF)</label>
+              <input id="reg-carne" type="text" required placeholder="Ej. 22011842" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30 focus:border-eco-emerald" />
+            </div>
+            <div>
+              <label for="reg-role" class="block text-xs font-bold text-slate-700 mb-1">Perfil inicial</label>
+              <select id="reg-role" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-eco-emerald/30">
+                <option value="estudiante">Estudiante</option>
+                <option value="moderador">Moderador (Club Ambiental)</option>
+                <option value="cafeteria">Cafetería UAM</option>
+                <option value="admin">Admin Vida Estudiantil</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="reg-career" class="block text-xs font-bold text-slate-700 mb-1">Carrera / Facultad</label>
+            <select id="reg-career" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-eco-emerald/30">
+              <option value="Ingeniería en Sistemas de Información">Ingeniería en Sistemas de Información</option>
+              <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+              <option value="Ingeniería Civil">Ingeniería Civil</option>
+              <option value="Arquitectura">Arquitectura</option>
+              <option value="Medicina y Cirugía">Medicina y Cirugía</option>
+              <option value="Odontología">Odontología</option>
+              <option value="Administración de Empresas">Administración de Empresas</option>
+              <option value="Economía Empresarial">Economía Empresarial</option>
+              <option value="Derecho y Ciencias Jurídicas">Derecho y Ciencias Jurídicas</option>
+              <option value="Marketing y Publicidad">Marketing y Publicidad</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="reg-email" class="block text-xs font-bold text-slate-700 mb-1">Correo institucional</label>
+              <input id="reg-email" type="email" required placeholder="estudiante@uamv.edu.ni" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30" />
+            </div>
+            <div>
+              <label for="reg-password" class="block text-xs font-bold text-slate-700 mb-1">Contraseña (mín. 6)</label>
+              <input id="reg-password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-eco-emerald/30" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-eco-emerald to-uam-petrol hover:opacity-95 text-white text-sm font-extrabold shadow-md flex items-center justify-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Registrar cuenta universitaria</span>
+          </button>
+        </form>
+
+        <!-- Acceso Rápido por Rol para Presentación -->
+        <div class="mt-5 pt-4 border-t border-slate-200/80">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 text-center">Acceso rápido para presentación (4 Roles)</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-quick-demo-role="estudiante" class="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-eco-emerald"></i>
+              <span>Estudiante</span>
+            </button>
+            <button type="button" data-quick-demo-role="moderador" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-uam-petrol"></i>
+              <span>Moderador</span>
+            </button>
+            <button type="button" data-quick-demo-role="cafeteria" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-600"></i>
+              <span>Cafetería UAM</span>
+            </button>
+            <button type="button" data-quick-demo-role="admin" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+              <i data-lucide="building-2" class="w-3.5 h-3.5 text-uam-navy"></i>
+              <span>Admin UAM</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       2. SHELL PRINCIPAL DE LA APLICACIÓN (Mobile-First + Sidebar Escritorio)
+       ======================================================================= -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+
+    <!-- SIDEBAR FIJA EN ESCRITORIO (lg+) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 lg:left-0 bg-white border-r border-slate-200/85 z-30 shadow-soft">
+      <div class="px-6 pt-5 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-eco-emerald to-uam-petrol flex items-center justify-center text-white shadow-md shadow-emerald-600/20 shrink-0">
+            <i data-lucide="sprout" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">Mi Huella</span>
+              <span class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-md bg-uam-petrol text-white">UAM</span>
+            </div>
+            <p id="sidebar-role-pill" class="text-[11px] font-bold text-eco-emerald">Rol: Estudiante</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú Dinámico según Rol -->
+      <nav id="sidebar-nav-items" class="flex-1 px-4 py-4 space-y-1 overflow-y-auto" aria-label="Menú lateral">
+        <!-- Inyectado por app.js -->
+      </nav>
+
+      <!-- Barra de Techo Semestral (18h / 1,800 pts) -->
+      <div class="px-4 pb-3">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-br from-eco-soft to-uam-petrol-soft border border-emerald-200/70">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-800 mb-1.5">
+            <span>Techo Semestral</span>
+            <span id="sidebar-sem-hours" class="tabular-nums text-uam-petrol">0.00 / 18 hrs</span>
+          </div>
+          <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-emerald-200/60">
+            <div id="sidebar-sem-bar" class="h-full rounded-full bg-gradient-to-r from-eco-emerald to-uam-petrol transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-600 mt-1.5 tabular-nums">
+            <span id="sidebar-sem-pts">0 / 1,800 pts</span>
+            <span id="sidebar-eco-level" class="font-bold text-eco-emerald">Nivel Árbol</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perfil de Usuario + Acciones de Sesión -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/70 space-y-2.5">
+        <div class="flex items-center gap-3">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-uam-petrol text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+            FO
+          </div>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-user-name" class="text-xs font-extrabold text-slate-800 truncate">Fernando Ortez</p>
+            <p id="sidebar-user-meta" class="text-[11px] text-slate-500 truncate">CIF 22011842</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-reset-demo-sidebar" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-amber-50 hover:border-amber-200 text-slate-600 hover:text-amber-800 text-[11px] font-bold transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reiniciar</span>
+          </button>
+          <button type="button" id="btn-logout-sidebar" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-slate-600 hover:text-rose-700 text-[11px] font-bold transition-colors">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Salir</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENEDOR DERECHO -->
+    <div class="flex-1 lg:pl-72 flex flex-col min-h-screen">
+
+      <!-- Banner Discreto de Estado Firebase / Modo Demo Local -->
+      <div id="firebase-mode-banner" class="bg-uam-petrol-soft border-b border-teal-200/80 px-4 py-1.5 text-[11px] text-uam-petrol-dark flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 font-semibold">
+          <span id="firebase-status-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="firebase-status-text">Modo Demo Local (conecta Firebase en js/firebase-config.js)</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button type="button" id="btn-open-certificate-top" class="font-extrabold text-eco-emerald hover:underline flex items-center gap-1">
+            <i data-lucide="printer" class="w-3 h-3"></i>
+            <span>Constancia UAM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CABECERA MÓVIL (< lg) -->
+      <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/85 px-3.5 py-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-eco-emerald to-uam-petrol text-white flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">Mi Huella UAM</p>
+              <p id="mobile-user-subtitle" class="text-[10px] text-slate-500 truncate">Fernando Ortez</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="mobile-points-pill" class="px-2.5 py-1 rounded-full bg-eco-soft text-eco-emerald text-[11px] font-extrabold border border-emerald-200 tabular-nums">
+              0 pts
+            </span>
+            <button type="button" id="btn-reset-demo-mobile" class="p-1.5 rounded-lg border border-slate-200 text-slate-600" title="Reiniciar Demo" aria-label="Reiniciar Demo">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="btn-logout-mobile" class="p-1.5 rounded-lg border border-slate-200 text-slate-600" title="Cerrar sesión" aria-label="Cerrar sesión">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Selector Rápido de Rol en Móvil -->
+        <div class="flex items-center gap-2">
+          <label for="role-Select-Mobile" class="text-[11px] font-bold text-slate-500 shrink-0">Vista Rol:</label>
+          <select id="role-Select-Mobile" data-role-selector class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-eco-emerald">
+            <option value="estudiante">1. Estudiante UAM</option>
+            <option value="moderador">2. Moderador (Auditoría)</option>
+            <option value="cafeteria">3. Cafetería UAM (SDDR)</option>
+            <option value="admin">4. Admin Vida Estudiantil</option>
+          </select>
+        </div>
+      </header>
+
+      <!-- CABECERA ESCRITORIO (lg+) -->
+      <header class="hidden lg:flex sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/85 px-8 py-3.5 items-center justify-between gap-4">
+        <div>
+          <h1 id="topbar-title" class="text-lg font-extrabold text-slate-900 tracking-tight">Dashboard Principal</h1>
+          <p id="topbar-subtitle" class="text-xs font-medium text-slate-500">Tu impacto protege nuestra biodiversidad · UAM Verde</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- Selector Rápido de Rol (4 Roles para pruebas/presentación) -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 border border-slate-200">
+            <i data-lucide="layers" class="w-4 h-4 text-uam-petrol"></i>
+            <label for="role-Select-Desktop" class="text-[11px] font-bold text-slate-500">Selector de Rol:</label>
+            <select id="role-Select-Desktop" data-role-selector class="bg-white px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-eco-emerald cursor-pointer">
+              <option value="estudiante">Estudiante</option>
+              <option value="moderador">Moderador (Auditoría)</option>
+              <option value="cafeteria">Cafetería UAM</option>
+              <option value="admin">Admin UAM</option>
+            </select>
+          </div>
+
+          <!-- Puntos y Horas en Vivo -->
+          <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-eco-soft border border-emerald-200/80">
+            <span class="w-2 h-2 rounded-full bg-eco-emerald"></span>
+            <span id="topbar-pts-text" class="text-xs font-extrabold text-eco-emerald tabular-nums">0 pts · 0.00 hrs</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CONTENIDO DINÁMICO -->
+      <main id="app-main" class="flex-1 main-scroll-area px-4 py-5 sm:px-6 lg:px-8 lg:py-6 max-w-7xl w-full mx-auto">
+        <!-- Renderizado dinámico por js/app.js -->
+      </main>
+
+      <!-- BARRA INFERIOR MOBILE-FIRST (< lg) -->
+      <nav class="lg:hidden mobile-bottom-nav fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_20px_rgba(15,23,42,0.06)]" aria-label="Navegación móvil">
+        <div id="mobile-nav-items" class="grid grid-cols-5 h-16 px-1">
+          <!-- Inyectado según rol activo -->
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       3. VISTA DE CONSTANCIA OFICIAL IMPRIMIBLE (@media print)
+       ======================================================================= -->
+  <div id="print-certificate-root" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
+    <!-- Inyectado dinámicamente al pulsar "Generar Constancia de Horas Laborales UAM" -->
+  </div>
+
+  <!-- =======================================================================
+       4. CONTENEDOR DE MODALES Y NOTIFICACIONES TOAST
+       ======================================================================= -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/55 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-hidden="true">
+  </div>
+
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-[60] flex flex-col gap-2.5 pointer-events-none" aria-live="polite">
+  </div>
+
+  <!-- Carga inteligente: ES6 Modular + Firebase v10+ en servidor/GitHub Pages; respaldo limpio en file:// sin errores CORS -->
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      if (window.location.protocol === 'file:') {
+        s.src = './js/file-fallback.js';
+      } else {
+        s.type = 'module';
+        s.src = './js/app.js';
+      }
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>

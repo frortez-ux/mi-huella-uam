@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Mi Huella UAM — Hoja de Estilos Principal (Mobile-First + Print Oficial)
+   Paleta: Esmeralda (#059669), Azul Petróleo (#0F766E), Fondo (#F8FAFC)
+   ========================================================================== */
+
+:root {
+  --eco-emerald: #059669;
+  --eco-emerald-bright: #10B981;
+  --uam-petrol: #0F766E;
+  --uam-navy: #0D3B66;
+  --bg-canvas: #F8FAFC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: #0F172A;
+  overflow-x: hidden;
+}
+
+/* Scrollbar limpio */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Espaciado Mobile-First para barra inferior */
+@media (max-width: 1023px) {
+  .main-scroll-area {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.mobile-bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Estado activo de navegación */
+.sidebar-nav-btn.is-active {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.12) 0%, rgba(15, 118, 110, 0.12) 100%);
+  color: #065F46;
+  font-weight: 800;
+  box-shadow: inset 3.5px 0 0 var(--eco-emerald);
+}
+
+.sidebar-nav-btn.is-active svg {
+  color: var(--eco-emerald);
+}
+
+.mobile-nav-btn.is-active {
+  color: var(--eco-emerald);
+  font-weight: 800;
+}
+
+.mobile-nav-btn.is-active .mobile-nav-pill {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+/* Tarjetas interactivas */
+.eco-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.eco-card:hover {
+  box-shadow: 0 12px 28px -6px rgba(15, 118, 110, 0.1), 0 4px 10px -4px rgba(5, 150, 105, 0.08);
+}
+
+/* Tabular figures para montos C$, puntos y cronómetros */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Animaciones suaves */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.view-fade {
+  animation: viewFadeIn 0.22s ease-out;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.modal-enter {
+  animation: modalEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toastExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+}
+.toast-enter {
+  animation: toastEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.toast-exit {
+  animation: toastExit 0.2s ease-in forwards;
+}
+
+/* Animación láser para visor QR */
+@keyframes qrSweep {
+  0% { top: 10%; opacity: 0.4; }
+  50% { top: 84%; opacity: 1; }
+  100% { top: 10%; opacity: 0.4; }
+}
+.qr-laser-line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, #10B981 30%, #6EE7B7 50%, #10B981 70%, transparent 100%);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.9);
+  animation: qrSweep 2.1s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Estilizado limpio para html5-qrcode */
+#qr-reader {
+  border: none !important;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+#qr-reader video {
+  border-radius: 0.85rem;
+  object-fit: cover;
+}
+#qr-reader__dashboard_section_csr button,
+#qr-reader__dashboard_section_swaplink {
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+  border-radius: 0.65rem !important;
+  background: #059669 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  margin: 4px !important;
+}
+
+/* Slider personalizado para Calculadora Financiera SDDR */
+input[type="range"].uam-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0F766E 0%, #059669 100%);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].uam-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #059669;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.3);
+  transition: transform 0.15s ease;
+}
+input[type="range"].uam-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].uam-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 3px solid #059669;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.3);
+}
+
+/* ==========================================================================
+   REGLAS DE IMPRESIÓN OFICIAL (@media print) — CONSTANCIA HORAS LABORALES UAM
+   ========================================================================== */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 12mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ocultar toda la interfaz interactiva al imprimir */
+  #auth-screen,
+  #app-shell,
+  #modal-root,
+  #toast-container,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Mostrar únicamente la hoja oficial de constancia */
+  #print-certificate-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #print-certificate-sheet {
+    box-shadow: none !important;
+    border: 2px solid #0F766E !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 12px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
